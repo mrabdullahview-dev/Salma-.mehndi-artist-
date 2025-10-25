@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salma Mehndi Artist - Mobile Service</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;700&family=Parisienne&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Starts Here */
+        :root {
+            --primary-color: #795548; /* Brown/Earth Tone */
+            --secondary-color: #FFC107; /* Gold/Henna Color */
+            --whatsapp-green: #25D366; /* Official WhatsApp Green */
+            --light-color: #f8f8f8;
+            --dark-color: #333;
+            --white-color: #ffffff;
+            --off-white: #f0f0f0;
+            --gradient-bg: linear-gradient(135deg, var(--primary-color), #5D4037);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            background-color: var(--off-white);
+            color: var(--dark-color);
+        }
+
+        header {
+            background: var(--gradient-bg);
+            color: var(--white-color);
+            padding: 1rem 0;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-family: 'Parisienne', cursive;
+            font-size: 3rem; /* Slightly larger */
+            color: var(--secondary-color);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6); /* More prominent shadow */
+            letter-spacing: 1px;
+        }
+
+        .tagline {
+            font-size: 1.1rem; /* Slightly larger */
+            margin-top: 5px; /* Adjust spacing */
+            font-weight: 300;
+            color: var(--off-white);
+        }
+
+        .header-contact {
+            margin-top: 15px; /* More spacing */
+            font-size: 1.2rem; /* Larger font */
+            font-weight: 600;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--off-white);
+        }
+        
+        .header-contact a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            transition: color 0.3s ease-in-out;
+            margin: 0 5px;
+        }
+        
+        .header-contact a:hover {
+            color: #FFEB3B; /* Lighter gold on hover */
+        }
+        
+        /* Style for the WhatsApp Icon/Link */
+        .whatsapp-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px; /* Larger icon */
+            height: 32px; /* Larger icon */
+            background-color: var(--whatsapp-green);
+            color: white; 
+            border-radius: 50%;
+            margin-left: 10px;
+            font-size: 1.4rem; /* Larger icon font */
+            text-decoration: none;
+            line-height: 1; 
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3); /* More pronounced shadow */
+            transition: transform 0.2s ease-out, background-color 0.3s;
+        }
+        
+        .whatsapp-link:hover {
+            background-color: #128C7E;
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .whatsapp-icon {
+            transform: translateY(1px) rotate(3deg);
+            display: inline-block;
+        }
+
+        nav {
+            background: var(--dark-color);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 10px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav ul li a {
+            color: var(--white-color);
+            text-decoration: none;
+            padding: 0.7rem 1.2rem; /* More padding */
+            display: block;
+            transition: background 0.3s ease-in-out, color 0.3s ease-in-out;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        nav ul li a:hover {
+            background: var(--primary-color);
+            color: var(--secondary-color);
+        }
+
+        .hero {
+            /* Using a more vibrant placeholder or an actual image if available */
+            background: url('https://via.placeholder.com/1600x800/8B4513/FFD700?text=Exquisite+Mehndi+Art') center center/cover no-repeat; 
+            color: white;
+            height: 90vh; /* Taller hero section */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5); /* Darker overlay */
+            border-radius: 8px; /* Slightly rounded corners */
+        }
+
+        .hero-content {
+            z-index: 1;
+            padding: 30px; /* More padding */
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.1); /* Subtle transparent background for text */
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        .hero h1 {
+            font-size: 4rem; /* Larger heading */
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.4rem; /* Larger paragraph */
+            margin-bottom: 30px;
+            color: var(--off-white);
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: var(--dark-color);
+            padding: 12px 25px; /* More padding */
+            text-decoration: none;
+            border-radius: 50px; /* Pill-shaped button */
+            font-weight: 700; /* Bolder text */
+            transition: transform 0.3s ease-in-out, background 0.3s ease-in-out;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            border: 2px solid var(--secondary-color); /* Add border for definition */
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            background: #FFD700; /* Slightly lighter gold on hover */
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        }
+
+        section {
+            padding: 60px 20px; /* More vertical padding */
+            text-align: center;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            background-color: var(--white-color);
+        }
+
+        section h2 {
+            font-size: 2.5rem; /* Larger section titles */
+            margin-bottom: 30px;
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+        }
+
+        section h2::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: var(--secondary-color);
+            position: absolute;
+            left: 50%;
+            bottom: -10px;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        #about p {
+            max-width: 800px;
+            margin: 0 auto 15px;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        #about strong {
+            color: var(--primary-color);
+        }
+
+        #services {
+            background: var(--off-white); /* Differentiate background */
+        }
+
+        .service-grid {
+            display: grid; /* Use CSS Grid for better control */
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Responsive grid */
+            gap: 30px; /* More space between items */
+            margin-top: 40px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .service-item {
+            padding: 30px; /* More padding */
+            border: 1px solid #eee;
+            border-radius: 12px; /* More rounded corners */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* Deeper shadow */
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            background: var(--white-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .service-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .service-item h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+            position: relative;
+        }
+
+        .service-item h3::after {
+            content: '';
+            width: 40px;
+            height: 3px;
+            background: var(--secondary-color);
+            position: absolute;
+            left: 50%;
+            bottom: -5px;
+            transform: translateX(-50%);
+            border-radius: 1.5px;
+        }
+
+        .service-item p {
+            font-size: 1.05rem;
+            color: #666;
+        }
+
+        #contact {
+            background: var(--primary-color);
+            color: var(--white-color);
+            padding-bottom: 80px; /* More space at bottom for form */
+        }
+        
+        #contact h2 {
+            color: var(--secondary-color);
+        }
+
+        #contact h2::after {
+            background: var(--white-color);
+        }
+        
+        .contact-info {
+            margin-bottom: 30px; /* More spacing */
+            font-size: 1.2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap; /* Allow wrapping on small screens */
+            gap: 15px;
+        }
+        
+        .contact-info a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+
+        .contact-info a:hover {
+            color: #FFEB3B;
+        }
+        
+        .contact-form {
+            max-width: 700px; /* Wider form */
+            margin: 40px auto 0;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.95); /* Slightly transparent white background */
+            padding: 30px 40px; /* More padding */
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .contact-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+            font-size: 1.05rem;
+        }
+
+        .contact-form input[type="text"],
+        .contact-form input[type="tel"],
+        .contact-form input[type="email"],
+        .contact-form input[type="date"],
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px 15px; /* More padding */
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px; /* More rounded inputs */
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.3);
+            outline: none;
+        }
+
+        .contact-form button {
+            background: var(--whatsapp-green); /* WhatsApp green for booking button */
+            color: var(--white-color);
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            padding: 15px; /* More padding */
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-radius: 50px; /* Pill-shaped button */
+            transition: background 0.3s ease-in-out, transform 0.2s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .contact-form button:hover {
+             background: #128C7E;
+             transform: translateY(-2px) scale(1.01);
+             box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        }
+
+        .whatsapp-btn-icon {
+            font-size: 1.3rem;
+            transform: translateY(1px);
+        }
+        
+        /* Style for the Success Message */
+        #successMessage {
+             font-size: 1.3rem; /* Larger message */
+             padding: 20px; /* More padding */
+             border-radius: 10px;
+             background-color: #4CAF50; /* Green */
+             color: white !important;
+             animation: fadeInScale 0.7s forwards;
+             margin-top: 30px;
+             max-width: 600px;
+             margin-left: auto;
+             margin-right: auto;
+             box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        footer {
+            background: var(--dark-color);
+            color: var(--off-white);
+            text-align: center;
+            padding: 20px 0; /* More padding */
+            font-size: 1rem;
+            border-top: 3px solid var(--primary-color);
+        }
+        
+        /* Utility */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .hero p {
+                font-size: 1.2rem;
+            }
+            .service-grid {
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                height: 65vh; /* Adjust height for smaller screens */
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero p {
+                font-size: 1.1rem;
+            }
+            nav ul {
+                flex-direction: column;
+                padding: 0;
+            }
+            nav ul li {
+                width: 100%;
+            }
+            nav ul li a {
+                padding: 1rem;
+                text-align: center;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+            nav ul li:last-child a {
+                border-bottom: none;
+            }
+            section {
+                padding: 40px 15px;
+            }
+            section h2 {
+                font-size: 2rem;
+                margin-bottom: 20px;
+            }
+            .service-item {
+                padding: 20px;
+            }
+            .contact-form {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 2rem;
+            }
+            .tagline {
+                font-size: 0.9rem;
+            }
+            .header-contact {
+                font-size: 1rem;
+                flex-direction: column;
+                gap: 5px;
+            }
+            .whatsapp-link {
+                margin-left: 0;
+                margin-top: 5px;
+            }
+            .hero {
+                height: 60vh;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .hero p {
+                font-size: 0.9rem;
+            }
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            section h2 {
+                font-size: 1.8rem;
+            }
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-form {
+                padding: 20px;
+            }
+            .contact-form button {
+                font-size: 1rem;
+            }
+        }
+        /* CSS Ends Here */
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Salma Mehndi Artist</div>
+        <p class="tagline">Your Mobile Mehndi Art Service</p>
+        <div class="header-contact">
+            Call us: <a href="tel:+94716318631">+94 71 631 8631</a>
+            <span style="color: var(--off-white);"></span>
+            WhatsApp: 
+            <a href="https://wa.me/94716318631?text=Hello%20Salma%2C%20I%20would%20like%20to%20inquire%20about%20a%20mehndi%20booking." 
+               target="_blank" 
+               class="whatsapp-link" 
+               aria-label="Chat on WhatsApp">
+                <span class="whatsapp-icon">&#x1F4DE;</span> <!-- Using unicode phone emoji for consistency -->
+            </a>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Book Now</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="hero" class="hero">
+            <div class="hero-content">
+                <h1>Exquisite Mobile Mehndi Art 🎨</h1>
+                <p>Bringing traditional and modern henna designs directly to your event or home. Quality, natural henna guaranteed.</p>
+                <a href="#contact" class="btn btn-primary">Book Your Appointment Today!</a>
+            </div>
+        </section>
+
+        <section id="about">
+            <h2>About Salma</h2>
+            <p>Salma has been passionately applying mehndi for over 🎗10 years🎗, specializing in bridal, festive, and contemporary designs. As a **mobile service**, we ensure comfort and convenience, traveling to you across the city. Experience the art of premium, natural henna with a professional touch.</p>
+            <p>🌿 Natural Ingredients | ✨ Professional Service | 🏡 Mobile Convenience*
+        </section>
+
+        <section id="services">
+            <h2>Our Mobile Services</h2>
+            <div class="service-grid">
+                <div class="service-item">
+                    <h3>Bridal Mehndi</h3>
+                    <p>Intricate, personalized designs for your special wedding day. Includes consultation and trial options.</p>
+                </div>
+                <div class="service-item">
+                    <h3>Party & Event Mehndi</h3>
+                    <p>Perfect for festivals, birthdays, corporate events, and any celebration. Choose from various styles.</p>
+                </div>
+                <div class="service-item">
+                    <h3>Simple & Custom Designs</h3>
+                    <p>Elegant, minimal, or bespoke designs for personal adornment, maternity shoots, and small gatherings.</p>
+                </div>
+                 <div class="service-item">
+                    <h3>Group Bookings</h3>
+                    <p>Special packages available for larger groups, ensuring everyone gets beautiful henna for their occasion.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Book Your Mobile Service ✨️</h2>
+            <p>For immediate bookings, please call or use the convenient form below to send details directly to WhatsApp:</p>
+            <div class="contact-info">
+                <span>Phone: <a href="tel:+94716318631">+94 71 631 8631</a></span>
+                <span></span>
+                <span>WhatsApp: 
+                    <a href="https://wa.me/94716318631" target="_blank" class="whatsapp-link" aria-label="Chat on WhatsApp">
+                        <span class="whatsapp-icon">&#x1F4DE;</span>
+                    </a>
+                </span>
+            </div>
+            <p style="margin-bottom: 30px;">Fill out the form below and click 'Send Booking Request' to open a WhatsApp chat with your details pre-filled, making booking seamless and fast!</p>
+            <form class="contact-form" id="bookingForm">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" placeholder="Your Full Name" required>
+
+                <label for="phone">Phone/WhatsApp:</label>
+                <input type="tel" id="phone" name="phone" placeholder="e.g., +94 71 631 8631" required>
+                
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+                <label for="service">Service Type:</label>
+                <input type="text" id="service" name="service" placeholder="e.g., Bridal, Party, Simple, Group" required>
+                
+                <label for="date">Preferred Date:</label>
+                <input type="date" id="date" name="date" required>
+                
+                <label for="time">Preferred Time:</label>
+                <input type="time" id="time" name="time">
+
+                <label for="message">Event Details / Location / Design Requests:</label>
+                <textarea id="message" name="message" rows="5" placeholder="Your full address, specific event type, number of people, and any design preferences."></textarea>
+
+                <button type="submit">
+                    <span class="whatsapp-btn-icon">&#x1F4DE;</span> Send Booking Request to WhatsApp
+                </button>
+            </form>
+            <p id="successMessage" class="hidden" style="margin-top: 15px;">
+                ✅ **REDIRECTING TO WHATSAPP!** Your booking details are ready to be sent to Salma.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2025 Salma Mehndi Artist. All rights reserved. Mobile Service Platform.
+    </footer>
+
+    <script>
+        /* JavaScript Starts Here */
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('bookingForm');
+            const successMessage = document.getElementById('successMessage');
+            
+            // Salma's number without '+' or spaces for WhatsApp URL
+            const whatsappNumber = '94716318631'; 
+
+            form.addEventListener('submit', (event) => {
+                event.preventDefault(); 
+                
+                // 1. Get form data
+                const name = document.getElementById('name').value;
+                const phone = document.getElementById('phone').value;
+                const email = document.getElementById('email').value;
+                const service = document.getElementById('service').value;
+                const date = document.getElementById('date').value;
+                const time = document.getElementById('time').value; // New time field
+                const message = document.getElementById('message').value;
+
+                // Simple check to ensure all required fields have some value
+                if (!name || !phone || !email || !service || !date) {
+                    alert('Please fill in all required fields.');
+                    return;
+                }
+
+                // 2. Format the WhatsApp message content
+                let whatsappMessage = 
+                    "*NEW MEHNDI BOOKING REQUEST* 🎨\n\n" +
+                    "Name: " + name + "\n" +
+                    "Phone: " + phone + "\n" +
+                    "Email: " + email + "\n" +
+                    "Service Type: " + service + "\n" +
+                    "Preferred Date: " + date + "\n" +
+                    "Preferred Time: " + (time || "Not specified") + "\n" + // Include time
+                    "Location/Details: " + message;
+
+                // 3. URL encode the message (important for special characters and line breaks)
+                const encodedMessage = encodeURIComponent(whatsappMessage);
+                
+                // 4. Construct the final WhatsApp URL
+                const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+
+                // 5. Show success message briefly before redirecting
+                form.classList.add('hidden');
+                successMessage.classList.remove('hidden');
+
+                // 6. Redirect to WhatsApp after a short delay (2 seconds)
+                setTimeout(() => {
+                     window.open(whatsappUrl, '_blank'); // Opens WhatsApp in a new tab/app
+                     
+                     // Reset state after redirection
+                     successMessage.classList.add('hidden');
+                     form.classList.remove('hidden');
+                     form.reset(); 
+                }, 2000); // Increased delay for better user experience
+            });
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+        /* JavaScript Ends Here */
+    </script>
+</body>
+</html>
